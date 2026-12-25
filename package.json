@@ -1,0 +1,22 @@
+{
+  "name": "splaces-review",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "description": "Self-hosted video review, frame annotations and side-by-side version comparison",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "start": "python3 -B server.py --open",
+    "icons": "node icons.cjs",
+    "test": "python3 -B -m unittest discover -s tests",
+    "test:media": "python3 -B tools/test_feedback.py",
+    "test:browser": "node tests/flow.cjs && node tests/compare.cjs && node tests/client.cjs"
+  },
+  "dependencies": {
+    "@napi-rs/canvas": "1.2.1"
+  },
+  "devDependencies": {
+    "lucide": "1.8.0",
+    "playwright": "1.62.1"
+  }
+}

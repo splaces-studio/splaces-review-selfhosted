@@ -1,0 +1,31 @@
+[Unit]
+Description=Splaces video review
+After=network.target
+
+[Service]
+Type=simple
+User=splaces-review
+Group=splaces-review
+StateDirectory=splaces-review
+StateDirectoryMode=0700
+WorkingDirectory=/opt/splaces-review
+ExecStart=/usr/bin/python3 -I -B /opt/splaces-review/server.py --data /var/lib/splaces-review --port 18652
+Restart=on-failure
+RestartSec=3
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+NoNewPrivileges=true
+PrivateDevices=true
+ProtectKernelTunables=true
+ProtectControlGroups=true
+RestrictSUIDSGID=yes
+RestrictAddressFamilies=AF_INET AF_UNIX
+IPAddressDeny=any
+IPAddressAllow=localhost
+UMask=0077
+MemoryMax=560M
+TasksMax=55
+
+[Install]
+WantedBy=multi-user.target

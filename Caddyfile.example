@@ -1,0 +1,12 @@
+# SPLACES video review
+review.example.com {
+	header {
+		X-Robots-Tag "noindex, nofollow, noarchive"
+		X-Frame-Options "DENY"
+		Permissions-Policy "microphone=(self), camera=(), geolocation=()"
+		Content-Security-Policy "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'; object-src 'none'"
+	}
+	@ui path / /*.css /*.js /api/*
+	encode @ui gzip
+	reverse_proxy 127.0.0.1:18652
+}
